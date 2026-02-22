@@ -98,12 +98,7 @@ Matplotlib
 
 #### Running the Classifier
 
-**Open the Jupyter Notebook:**
-```bash
-jupyter notebook one.ipynb
-```
-
-**Or run in Google Colab:**
+**run in Google Colab:**
 - Upload `one.ipynb` to Google Colab
 - Run all cells sequentially
 
@@ -208,66 +203,8 @@ model = keras.models.load_model('fashion_mnist_model.keras')
 - [ ] Multi-label classification (e.g., "red dress")
 - [ ] Transfer learning with pre-trained models
 
-## 📚 Code Structure
 
-### Main Components
 
-**Data Loading:**
-```python
-fashion_mnist = keras.datasets.fashion_mnist
-(train_images, train_labels), (test_images, test_labels) = fashion_mnist.load_data()
-```
-
-**Model Definition:**
-```python
-model = keras.Sequential([
-    keras.layers.Flatten(input_shape=(28, 28)),
-    keras.layers.Dense(128, activation='relu'),
-    keras.layers.Dense(10)
-])
-```
-
-**Training:**
-```python
-model.compile(optimizer='adam',
-              loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
-              metrics=['accuracy'])
-model.fit(train_images, train_labels, epochs=10)
-```
-
-**Prediction:**
-```python
-probability_model = tf.keras.Sequential([model, tf.keras.layers.Softmax()])
-predictions = probability_model.predict(test_images)
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Areas for improvement:
-- Enhanced model architecture (CNN)
-- Additional visualization features
-- Performance optimization
-- Documentation improvements
-- New use case examples
-
-## 📝 License
-
-This project is open source and available for educational purposes.
-
-## 👨‍💻 Author
-
-**Channabasappa V Patil**
-- GitHub: [@channabasappa164](https://github.com/channabasappa164)
-- LinkedIn: [Channabasappa V Patil](https://linkedin.com/in/channabasappa164)
-- Email: channabasappa164@gmail.com
-- Phone: +91 7019281964
-
-## 🙏 Acknowledgments
-
-- **Fashion MNIST Dataset**: Zalando Research
-- **TensorFlow Team**: For the excellent deep learning framework
-- **Keras Team**: For the user-friendly API
-- **PES University**: For academic support
 
 ## 📚 References
 
@@ -279,4 +216,3 @@ This project is open source and available for educational purposes.
 
 **Built with ❤️ for the fashion tech industry**
 
-**Note**: This project is designed for educational purposes and demonstrates fundamental computer vision techniques. For production e-commerce applications, consider using more advanced architectures like CNNs or transfer learning.
